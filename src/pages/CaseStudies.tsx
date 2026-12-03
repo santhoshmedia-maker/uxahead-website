@@ -274,13 +274,13 @@ export default function CaseStudies() {
   return (
     <>
       <Helmet>
-        <title>Case Studies | UX Ahead — Enterprise and Startup Design Results</title>
+        <title>Case Studies: Enterprise and Startup Design Results | UX Ahead</title>
         <meta name="description" content="17 case studies across enterprise and startup products. Platform consolidation at BP, team scaling at Lloyds, self-service redesign at Three Mobile, and marketplace launches for funded startups." />
         <link rel="canonical" href="https://www.uxahead.com/case-studies" />
         <meta property="og:url" content="https://www.uxahead.com/case-studies" />
-        <meta property="og:title" content="Case Studies | UX Ahead — Enterprise and Startup Design Results" />
+        <meta property="og:title" content="Case Studies: Enterprise and Startup Design Results | UX Ahead" />
         <meta property="og:description" content="Platform consolidation at BP, team scaling at Lloyds, self-service redesign at Three Mobile, and marketplace launches for funded startups." />
-        <meta name="twitter:title" content="Case Studies | UX Ahead — Enterprise and Startup Design Results" />
+        <meta name="twitter:title" content="Case Studies: Enterprise and Startup Design Results | UX Ahead" />
         <meta name="twitter:description" content="Platform consolidation at BP, team scaling at Lloyds, and marketplace launches for funded startups." />
       </Helmet>
 

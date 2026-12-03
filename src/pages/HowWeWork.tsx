@@ -395,13 +395,13 @@ export default function HowWeWork() {
   return (
     <>
       <Helmet>
-        <title>How We Work | UX Ahead — Product Design That Gets Implemented</title>
+        <title>How We Work: Product Design That Gets Implemented | UX Ahead</title>
         <meta name="description" content="We work alongside your team to find where users struggle, then design and build the fix. Facilitated workshops, expert analysis, and production delivery. Results at BP, Maersk, Lloyds, Santander." />
         <link rel="canonical" href="https://www.uxahead.com/how-we-work" />
         <meta property="og:url" content="https://www.uxahead.com/how-we-work" />
-        <meta property="og:title" content="How We Work | UX Ahead — Product Design That Gets Implemented" />
+        <meta property="og:title" content="How We Work: Product Design That Gets Implemented | UX Ahead" />
         <meta property="og:description" content="We work alongside your team to find where users struggle, then design and build the fix." />
-        <meta name="twitter:title" content="How We Work | UX Ahead — Product Design That Gets Implemented" />
+        <meta name="twitter:title" content="How We Work: Product Design That Gets Implemented | UX Ahead" />
         <meta name="twitter:description" content="We work alongside your team to find where users struggle, then design and build the fix." />
       </Helmet>
       <Hero />
