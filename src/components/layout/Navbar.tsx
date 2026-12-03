@@ -40,11 +40,13 @@ export default function Navbar() {
         aria-label="Main navigation"
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? 'glass-nav shadow-[0_1px_0_0_#CEC7D6]'
-            : 'bg-transparent'
+            ? 'bg-white shadow-[0_1px_0_0_#CEC7D6]'
+            : isDarkHero
+              ? 'bg-dark'
+              : 'bg-white shadow-[0_1px_0_0_#CEC7D6]'
         }`}
       >
-        <div className="flex justify-between items-center px-5 md:px-8 h-20 max-w-[1400px] mx-auto">
+        <div className="flex justify-between items-center px-5 md:px-[30px] lg:px-20 h-20 max-w-[1400px] mx-auto">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5">
             <img src="/logo-mark.svg" alt="UX Ahead" className="w-7 h-8" />

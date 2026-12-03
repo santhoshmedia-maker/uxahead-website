@@ -15,15 +15,15 @@ function Hero() {
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_30%,#D84042_0%,transparent_50%)]" />
       </div>
-      <div className="max-w-content mx-auto px-5 md:px-8 relative z-10">
-        <div className="max-w-5xl">
+      <div className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 relative z-10">
+        <div className="max-w-5xl mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tighter mb-8"
+            className="font-display text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.9] tracking-tighter mb-8"
           >
-            What changed for the teams <span className="text-accent">that worked with us.</span>
+            What changed for the teams<br /><span className="text-accent">that worked with us.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -72,6 +72,9 @@ function FilterBar({ active, onChange }: { active: Filter; onChange: (f: Filter)
 /* ─── Case Study Card ─── */
 function CaseStudyCard({ study, onClick }: { study: CaseStudy; onClick: () => void }) {
   const isStartup = study.category === 'startup'
+  const hasBrand = !!study.brandBg
+  const lightText = hasBrand && !study.brandTextDark
+  const darkText = !hasBrand || study.brandTextDark
 
   return (
     <motion.button
@@ -81,47 +84,84 @@ function CaseStudyCard({ study, onClick }: { study: CaseStudy; onClick: () => vo
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.4 }}
       onClick={onClick}
-      className="text-left w-full rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-dark/10 transition-all duration-300 group flex flex-col border border-cloud/40 bg-white"
+      className={`text-left w-full rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group flex flex-col ${
+        study.brandBg
+          ? 'border-transparent'
+          : 'bg-white border border-cloud/30'
+      }`}
+      style={study.brandBg ? { backgroundColor: study.brandBg } : undefined}
     >
-      {/* Top section: sector pill + logo */}
-      <div className="px-6 md:px-7 pt-6 md:pt-7">
-        <div className="flex items-start justify-between gap-3 mb-5">
-          <span className={`inline-block px-2.5 py-1 rounded font-body font-semibold text-[10px] uppercase tracking-wider ${
-            isStartup
-              ? 'bg-orange/10 text-orange/80'
-              : 'bg-pearl text-shadow'
+      <div className="p-7 md:p-8 flex flex-col flex-1">
+        {/* Row 1: Logo + sector */}
+        <div className="flex items-center justify-between gap-4 mb-6">
+          {study.logo ? (
+            hasBrand ? (
+              <div className="bg-white rounded-lg px-3 py-2 shadow-sm">
+                <img
+                  src={study.logo}
+                  alt={study.client}
+                  className={`w-auto object-contain opacity-90 ${study.logoClass || 'max-h-[32px] max-w-[100px]'}`}
+                />
+              </div>
+            ) : (
+              <img
+                src={study.logo}
+                alt={study.client}
+                className={`w-auto object-contain opacity-90 ${study.logoClass || 'max-h-[40px] max-w-[120px]'}`}
+              />
+            )
+          ) : (
+            <span className={`font-body font-bold text-sm ${lightText ? 'text-white' : 'text-dark'}`}>{study.client}</span>
+          )}
+          <span className={`inline-block px-2.5 py-1 rounded-full font-body font-medium text-[10px] uppercase tracking-wider flex-shrink-0 ${
+            lightText
+              ? 'bg-white/20 text-white/90'
+              : hasBrand && study.brandTextDark
+                ? 'bg-dark/15 text-dark/70'
+                : hasBrand
+                  ? 'bg-white/20 text-white/90'
+                  : 'bg-dark/5 text-dark/60'
           }`}>
             {study.sector}
           </span>
-          {study.logo ? (
-            <img
-              src={study.logo}
-              alt={study.client}
-              className={`w-auto object-contain opacity-40 group-hover:opacity-70 transition-opacity ${study.logoClass || 'max-h-[36px] max-w-[100px]'}`}
-            />
-          ) : null}
         </div>
 
-        {/* Title */}
-        <h3 className="font-display text-lg text-dark leading-snug mb-2 group-hover:text-accent transition-colors uppercase">
+        {/* Row 2: Title */}
+        <h3 className={`font-body text-[17px] font-bold leading-snug mb-auto transition-colors ${
+          lightText
+            ? 'text-white'
+            : darkText
+              ? 'text-dark group-hover:text-accent'
+              : 'text-dark'
+        }`}>
           {study.title}
         </h3>
       </div>
 
-      {/* Bottom section: stat + label */}
-      <div className="mt-auto px-6 md:px-7 pb-6 md:pb-7 pt-5">
-        <div className="flex items-end justify-between">
-          <div>
-            <span className={`font-display text-4xl leading-none block mb-1 ${isStartup ? 'text-orange' : 'text-accent'}`}>
+      {/* Bottom: stat bar */}
+      <div className={`px-7 md:px-8 py-5 border-t ${
+        lightText
+          ? 'border-white/15 bg-black/10'
+          : hasBrand && study.brandTextDark
+            ? 'border-dark/10 bg-dark/5'
+            : 'border-cloud/30 bg-pearl/30'
+      }`}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <span className={`font-display text-2xl leading-none ${
+              lightText ? 'text-white' : isStartup ? 'text-dark' : 'text-accent'
+            }`}>
               {study.stat}
             </span>
-            <p className="font-body text-xs text-slate uppercase tracking-wider">{study.statLabel}</p>
+            <span className={`w-px h-5 ${lightText ? 'bg-white/25' : 'bg-dark/15'}`} />
+            <p className={`font-body text-xs leading-tight ${lightText ? 'text-white/80' : 'text-dark/70'}`}>{study.statLabel}</p>
           </div>
-          {/* Expand chevron */}
-          <span className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
-            isStartup ? 'bg-orange/10 text-orange' : 'bg-accent/10 text-accent'
+          <span className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+            lightText
+              ? 'bg-white/20 text-white group-hover:bg-white group-hover:text-dark'
+              : 'bg-dark/5 text-dark/40 group-hover:bg-accent group-hover:text-white'
           }`}>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
               <path d="M4 2L8 6L4 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
@@ -196,7 +236,7 @@ function FinalCTA() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8 relative z-10"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 relative z-10"
       >
         <img src="/logo-mark.svg" alt="" className="w-12 h-14 mx-auto mb-10" />
         <motion.h2 variants={revealVariants} className="font-display text-display-2 text-white mb-6">
@@ -248,7 +288,7 @@ export default function CaseStudies() {
 
       {/* Main content */}
       <section className="bg-white py-16 md:py-24">
-        <div className="max-w-content mx-auto px-5 md:px-8">
+        <div className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20">
           <FilterBar active={filter} onChange={setFilter} />
 
           <AnimatePresence mode="wait">

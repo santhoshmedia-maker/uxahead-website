@@ -6,7 +6,7 @@ export default function Footer() {
     <footer aria-label="Site footer">
       {/* Bottom Section */}
       <section className="bg-dark py-16 md:py-20">
-        <div className="max-w-content mx-auto px-5 md:px-8">
+        <div className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
             {/* Col 1: Logo + description */}
             <div className="lg:col-span-2">

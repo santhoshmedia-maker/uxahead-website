@@ -13,15 +13,15 @@ function Hero() {
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_30%,#D84042_0%,transparent_50%)]" />
       </div>
-      <div className="max-w-content mx-auto px-5 md:px-8 relative z-10">
-        <div className="max-w-5xl">
+      <div className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 relative z-10">
+        <div className="max-w-5xl mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tighter mb-8"
+            className="font-display text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.9] tracking-tighter mb-8"
           >
-            Features are shipping. <span className="text-accent">Adoption is not following.</span>
+            Features are shipping.<br /><span className="text-accent">Adoption is not following.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -37,8 +37,8 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="max-w-2xl text-slate text-lg md:text-xl space-y-6 mb-16 font-light"
           >
-            <p>Your team is working hard. The product is growing. But users drop off at the same points, stakeholders disagree on priorities, and last quarter's build is already being revisited.</p>
-            <p>The problem is not effort. It is direction. <span className="text-white font-medium italic">We help teams see what is holding their product back, then fix it.</span></p>
+            <p>Your team is working hard. The product is growing. But something is not landing. Users are not doing what you expected. Priorities shift every quarter.</p>
+            <p>The features are right. <span className="text-white font-medium italic">The direction might not be.</span></p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -63,15 +63,15 @@ function Hero() {
 /* ─── Trust Bar ─── */
 function TrustBar() {
   const brands = [
-    { name: 'BP', logo: '/logos/bp-logo.png' },
-    { name: 'Maersk', logo: '/logos/Maersk_logo.png' },
-    { name: 'Lloyds', logo: '/logos/lloyds.png' },
-    { name: 'Santander', logo: '/logos/santander.png' },
-    { name: 'HSBC', logo: '/logos/hsbc.png' },
-    { name: 'Vodafone', logo: '/logos/vodafone.png' },
-    { name: 'Three UK', logo: '/logos/three_uk.png' },
-    { name: 'Aviva', logo: '/logos/aviva.png' },
-    { name: 'MOD', logo: '/logos/MOD.png' },
+    { name: 'BP', logo: '/logos/bp-logo.png', cls: 'h-10 md:h-14' },
+    { name: 'Maersk', logo: '/logos/Maersk_logo.png', cls: 'h-8 md:h-11' },
+    { name: 'Lloyds', logo: '/logos/lloyds.png', cls: 'h-10 md:h-14' },
+    { name: 'Santander', logo: '/logos/santander.png', cls: 'h-8 md:h-11' },
+    { name: 'HSBC', logo: '/logos/hsbc.png', cls: 'h-9 md:h-12' },
+    { name: 'Vodafone', logo: '/logos/vodafone.png', cls: 'h-9 md:h-12' },
+    { name: 'Three UK', logo: '/logos/three_uk.png', cls: 'h-10 md:h-14' },
+    { name: 'Aviva', logo: '/logos/aviva.png', cls: 'h-8 md:h-11' },
+    { name: 'MOD', logo: '/logos/MOD.png', cls: 'h-10 md:h-14' },
   ]
   const { ref, isInView } = useScrollReveal()
 
@@ -81,7 +81,7 @@ function TrustBar() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={revealVariants}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
         <p className="font-body text-sm font-bold uppercase tracking-widest text-slate text-center mb-12">
           Teams that stopped guessing and started shipping with evidence
@@ -94,7 +94,7 @@ function TrustBar() {
               key={`${brand.name}-${i}`}
               src={brand.logo}
               alt={brand.name}
-              className="h-10 md:h-14 w-auto mx-[30px] opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 object-contain flex-shrink-0"
+              className={`${brand.cls} w-auto mx-[30px] opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 object-contain flex-shrink-0`}
             />
           ))}
         </div>
@@ -113,53 +113,53 @@ function PainSection() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: headline + callout */}
-          <div className="lg:col-span-5">
-            <motion.h2
-              variants={revealVariants}
-              className="font-display text-display-2 leading-[0.95] text-dark mb-10"
-            >
-              Why good teams keep building the{' '}
-              <span className="text-accent">wrong thing.</span>
-            </motion.h2>
-            <motion.div
-              variants={revealVariants}
-              className="bg-pearl p-8 md:p-10 rounded-[20px]"
-            >
-              <p className="font-body text-lg text-shadow leading-relaxed italic mb-8">
-                "What if the people who identified the problem also delivered the fix? What if your team was in the room when the direction was set, so everyone already understood and believed in what was being built?"
-              </p>
-              <Link
-                to="/how-we-work"
-                className="font-body font-bold text-accent hover:underline inline-flex items-center gap-2"
-              >
-                Here is what that looks like in practice →
-              </Link>
-            </motion.div>
-          </div>
+        <div className="max-w-4xl mx-auto">
+          {/* Heading */}
+          <motion.h2
+            variants={revealVariants}
+            className="font-display text-display-2 leading-[0.95] text-dark mb-16 text-center"
+          >
+            Why good teams keep building the{' '}
+            <span className="text-accent">wrong thing.</span>
+          </motion.h2>
 
-          {/* Right: two pain cards */}
-          <div className="lg:col-span-7 space-y-10">
-            <motion.div variants={revealVariants} className="border-l-4 border-pearl pl-8 py-2">
-              <h3 className="font-body text-2xl md:text-3xl font-bold text-dark mb-4">
-                You shipped fast but adoption did not follow.
-              </h3>
-              <p className="font-body text-lg text-shadow leading-relaxed">
-                The feature looked right. The team worked hard. But users are not using it, or they are using it wrong, or they are calling support instead. Three months later, you are rebuilding it with a different approach because the first version solved the wrong problem.
-              </p>
-            </motion.div>
-            <motion.div variants={revealVariants} className="border-l-4 border-pearl pl-8 py-2">
-              <h3 className="font-body text-2xl md:text-3xl font-bold text-dark mb-4">
-                You got advice but nothing changed.
-              </h3>
-              <p className="font-body text-lg text-shadow leading-relaxed">
-                A consultant interviewed your team, disappeared for two weeks, and returned with a slide deck. The recommendations made sense on paper. But nobody implemented them because nobody in the room shaped them. The deck sits in a shared drive. The same problems persist.
-              </p>
-            </motion.div>
-          </div>
+          {/* Pain point 1 */}
+          <motion.div variants={revealVariants} className="border-l-4 border-accent pl-8 py-2 mb-12">
+            <h3 className="font-body text-2xl md:text-3xl font-bold text-dark mb-4">
+              You shipped fast but adoption did not follow.
+            </h3>
+            <p className="font-body text-lg text-shadow leading-relaxed">
+              The feature looked right. The team worked hard. But users are not using it, or they are using it wrong, or they are calling support instead. Three months later, you are rebuilding it with a different approach because the first version solved the wrong problem.
+            </p>
+          </motion.div>
+
+          {/* Pain point 2 */}
+          <motion.div variants={revealVariants} className="border-l-4 border-accent pl-8 py-2 mb-16">
+            <h3 className="font-body text-2xl md:text-3xl font-bold text-dark mb-4">
+              You got advice but nothing changed.
+            </h3>
+            <p className="font-body text-lg text-shadow leading-relaxed">
+              A consultant interviewed your team, disappeared for two weeks, and returned with a slide deck. The recommendations made sense on paper. But nobody implemented them because nobody in the room shaped them. The deck sits in a shared drive. The same problems persist.
+            </p>
+          </motion.div>
+
+          {/* Quote callout — after pain points */}
+          <motion.div
+            variants={revealVariants}
+            className="bg-pearl p-8 md:p-10 rounded-[20px] text-center"
+          >
+            <p className="font-body text-lg md:text-xl text-shadow leading-relaxed italic mb-8">
+              "What if the people who identified the problem also shaped the solution? What if your team was in the room when the direction was set, so everyone already understood and believed in what was being built?"
+            </p>
+            <Link
+              to="/how-we-work"
+              className="font-body font-bold text-accent hover:underline inline-flex items-center gap-2"
+            >
+              Here is what that looks like in practice →
+            </Link>
+          </motion.div>
         </div>
       </motion.div>
     </section>
@@ -200,11 +200,11 @@ function OutcomesSection() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8 relative z-10"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 relative z-10"
       >
         <motion.h2
           variants={revealVariants}
-          className="font-display text-display-1 text-dark leading-[0.9] mb-20 max-w-4xl"
+          className="font-display text-display-1 text-dark leading-[0.9] mb-20 max-w-4xl mx-auto text-center"
         >
           After working with us, three things are{' '}
           <span className="text-accent">different.</span>
@@ -273,9 +273,9 @@ function ProofGrid() {
   const { ref, isInView } = useScrollReveal()
 
   const statsRow = [
-    { stat: '6 → 1', title: 'Legacy tools became one platform', body: 'Engineers stopped switching between six interfaces. 60% duplication eliminated. Global energy company.', logo: '/logos/bp-logo.png', logoAlt: 'BP' },
-    { stat: '25%', title: 'More customers served themselves', body: '15% fewer calls. My Account reframed from scripts to tasks. UK telecom.', logo: '/logos/three_uk.png', logoAlt: 'Three UK' },
-    { stat: '1 → 7', title: 'Solo designer became a governed team', body: 'Pattern library created. Design quality maintained at scale. UK banking group, 2.5 years.', logo: '/logos/lloyds.png', logoAlt: 'Lloyds Banking Group' },
+    { stat: '6 → 1', title: 'Legacy tools became one platform', body: 'Engineers stopped switching between six interfaces. 60% duplication eliminated. Global energy company.', logo: '/logos/bp-logo.png', logoAlt: 'BP', logoClass: 'h-12' },
+    { stat: '25%', title: 'More customers served themselves', body: '15% fewer calls. My Account reframed from scripts to tasks. UK telecom.', logo: '/logos/three_uk.png', logoAlt: 'Three UK', logoClass: 'h-14' },
+    { stat: '1 → 7', title: 'Solo designer became a governed team', body: 'Pattern library created. Design quality maintained at scale. UK banking group, 2.5 years.', logo: '/logos/lloyds.png', logoAlt: 'Lloyds Banking Group', logoClass: 'h-12' },
   ]
 
   const textRow = [
@@ -290,7 +290,7 @@ function ProofGrid() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
           <motion.h2
@@ -312,20 +312,22 @@ function ProofGrid() {
         {/* 3x2 grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-cloud">
           {statsRow.map((item) => (
-            <motion.div key={item.stat} variants={revealVariants} className="bg-white p-10 md:p-12">
-              <div className="flex justify-between items-start mb-6">
-                <span className="font-display text-5xl text-accent">{item.stat}</span>
-                <img src={item.logo} alt={item.logoAlt} className="h-10 w-auto opacity-40 object-contain" />
+            <motion.div key={item.stat} variants={revealVariants} className="bg-white p-8 md:p-10">
+              <div className="flex items-center justify-between mb-6">
+                <img src={item.logo} alt={item.logoAlt} className={`${item.logoClass || 'h-8'} w-auto opacity-90 object-contain`} />
+                <span className="font-display text-3xl text-accent">{item.stat}</span>
               </div>
-              <h4 className="font-body font-bold text-xl text-dark mb-3">{item.title}</h4>
-              <p className="font-body text-sm text-shadow">{item.body}</p>
+              <h4 className="font-body font-bold text-lg text-dark mb-2">{item.title}</h4>
+              <p className="font-body text-sm text-shadow leading-relaxed">{item.body}</p>
             </motion.div>
           ))}
           {textRow.map((item) => (
-            <motion.div key={item.title} variants={revealVariants} className="bg-white p-10 md:p-12">
-              <img src={item.logo} alt={item.logoAlt} className="h-10 w-auto opacity-40 object-contain mb-8" />
-              <h4 className="font-body font-bold text-xl text-dark mb-3">{item.title}</h4>
-              <p className="font-body text-sm text-shadow">{item.body}</p>
+            <motion.div key={item.title} variants={revealVariants} className="bg-white p-8 md:p-10">
+              <div className="mb-6">
+                <img src={item.logo} alt={item.logoAlt} className="h-8 w-auto opacity-90 object-contain" />
+              </div>
+              <h4 className="font-body font-bold text-lg text-dark mb-2">{item.title}</h4>
+              <p className="font-body text-sm text-shadow leading-relaxed">{item.body}</p>
             </motion.div>
           ))}
         </div>
@@ -344,7 +346,7 @@ function CredentialsSection() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Founder photo */}
@@ -402,7 +404,7 @@ function PathRouting() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
         <div className="max-w-3xl mx-auto divide-y divide-cloud">
           {paths.map((path) => (
@@ -436,7 +438,7 @@ function FinalCTA() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8 relative z-10"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 relative z-10"
       >
         <motion.div variants={revealVariants} className="max-w-4xl mx-auto">
           {/* Logo mark */}

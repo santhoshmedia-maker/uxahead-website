@@ -18,6 +18,10 @@ export interface CaseStudy {
   logo?: string
   /** Tailwind classes to override default logo sizing */
   logoClass?: string
+  /** Custom brand color bg (hex). Text defaults to white unless brandTextDark is true. */
+  brandBg?: string
+  /** Use dark text on light brand backgrounds (e.g. Aviva yellow) */
+  brandTextDark?: boolean
 }
 
 export const enterpriseCaseStudies: CaseStudy[] = [
@@ -35,6 +39,7 @@ export const enterpriseCaseStudies: CaseStudy[] = [
     duration: 'Platform consolidation programme',
     platform: 'Subsurface data, energy',
     logo: '/logos/bp-logo.png',
+    brandBg: '#009B3A',
   },
   {
     id: 'bp-salesforce',
@@ -79,6 +84,7 @@ export const enterpriseCaseStudies: CaseStudy[] = [
     duration: '12 weeks concept to prototype',
     logo: '/logos/Maersk_logo.png',
     logoClass: 'max-h-[56px] max-w-[140px]',
+    brandBg: '#1A0E2A',
   },
   {
     id: 'three',
@@ -108,6 +114,7 @@ export const enterpriseCaseStudies: CaseStudy[] = [
     platform: 'Commercial banking (Santander Connect)',
     logo: '/logos/santander.png',
     logoClass: 'max-h-[52px] max-w-[130px]',
+    brandBg: '#EC0000',
   },
   {
     id: 'lloyds',
@@ -136,6 +143,8 @@ export const enterpriseCaseStudies: CaseStudy[] = [
     where: 'UK',
     platform: 'MyAviva self-service',
     logo: '/logos/aviva.png',
+    brandBg: '#FFDD00',
+    brandTextDark: true,
   },
 ]
 
@@ -183,6 +192,7 @@ export const startupCaseStudies: CaseStudy[] = [
     where: 'Dubai, UAE',
     liveAt: 'ippo.co',
     logo: '/logos/ippo-logo.png',
+    brandBg: '#1A0E2A',
   },
   {
     id: 'herbanutics',
@@ -228,6 +238,7 @@ export const startupCaseStudies: CaseStudy[] = [
     liveAt: 'biryanination.co.uk',
     logo: '/logos/Briyani Nation-logo-print-trimmed.png',
     logoClass: 'max-h-[48px] max-w-[130px]',
+    brandBg: '#8B0000',
   },
   {
     id: 'delhi',

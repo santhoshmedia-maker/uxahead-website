@@ -13,15 +13,15 @@ function Hero() {
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_30%,#D84042_0%,transparent_50%)]" />
       </div>
-      <div className="max-w-content mx-auto px-5 md:px-8 relative z-10">
-        <div className="max-w-5xl">
+      <div className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 relative z-10">
+        <div className="max-w-5xl mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tighter mb-12"
+            className="font-display text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.9] tracking-tighter mb-12"
           >
-            Your product is growing. <span className="text-accent">But something is quietly holding it back.</span>
+            Your product is growing.<br /><span className="text-accent">But something is quietly holding it back.</span>
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -29,8 +29,8 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="max-w-2xl text-slate text-lg md:text-xl space-y-6 mb-16 font-light"
           >
-            <p>Users drop off at the same three points. Features ship but adoption does not follow. Your team is working hard but disagreeing on what matters most.</p>
-            <p>You suspect the issue is not effort but direction. <span className="text-white font-medium italic">You are probably right.</span></p>
+            <p>You have probably tried a few things already. Internal reviews. Maybe an outside perspective. The problem keeps coming back because the diagnosis was never quite right, or the fix never quite got implemented.</p>
+            <p><span className="text-white font-medium italic">That is what we focus on.</span></p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -55,7 +55,7 @@ function WhatWeDo() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center"
       >
         <div className="lg:col-span-7">
           <motion.span variants={revealVariants} className="text-accent font-bold text-sm tracking-[0.3em] uppercase mb-8 block">
@@ -66,8 +66,8 @@ function WhatWeDo() {
           </motion.h2>
           <motion.div variants={revealVariants} className="space-y-8 text-xl text-shadow font-light leading-relaxed">
             <p>
-              We run structured sessions with your people to surface the real issues, layer 15 years of enterprise pattern recognition on top, then design and build the fix. The same people who identified the problem deliver the solution.{' '}
-              <span className="font-bold text-dark">That is why recommendations get implemented instead of filed.</span>
+              We run structured sessions with your people to surface the real issues, layer 15 years of enterprise pattern recognition on top, then set the direction so the right thing gets built. No slide deck that gets filed.{' '}
+              <span className="font-bold text-dark">Whether your team builds it, your agency builds it, or we bring in our studio partners, the direction is clear and the rationale is documented.</span>
             </p>
             <div className="p-8 bg-pearl/50 rounded-xl border-l-4 border-accent">
               <p className="text-lg">
@@ -105,13 +105,13 @@ function WhatTypicallyHappens() {
     },
     {
       num: '02',
-      title: 'We design and build the fix.',
-      body: 'The same team that found the problem delivers the solution. Recommendations do not get lost in translation. What was designed is what gets shipped.',
+      title: 'The direction becomes the plan.',
+      body: 'The analysis turns into specific, prioritised recommendations your team can act on. Whether your engineers build it, your agency delivers it, or we bring in our studio partners, the direction is clear. Nothing gets lost between strategy and execution.',
     },
     {
       num: '03',
       title: 'Your team keeps the capability.',
-      body: 'Design decisions are documented and defensible. Your team spots experience friction earlier. The judgement stays with your organisation after we leave.',
+      body: 'The rationale behind every design choice is captured. Your team starts spotting experience friction earlier on their own. The judgement we bring stays with your organisation after we leave.',
     },
   ]
 
@@ -121,9 +121,9 @@ function WhatTypicallyHappens() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
-        <div className="mb-24 max-w-3xl">
+        <div className="mb-24 max-w-3xl mx-auto text-center">
           <motion.span variants={revealVariants} className="text-accent font-bold text-sm tracking-[0.3em] uppercase mb-6 block">
             WHAT TYPICALLY HAPPENS
           </motion.span>
@@ -132,7 +132,7 @@ function WhatTypicallyHappens() {
           </motion.h2>
         </div>
 
-        <div className="space-y-0">
+        <div className="space-y-0 max-w-4xl mx-auto">
           {steps.map((step) => (
             <motion.div
               key={step.num}
@@ -147,7 +147,7 @@ function WhatTypicallyHappens() {
               {/* Content */}
               <div className="md:col-span-10">
                 <h3 className="font-display text-3xl md:text-4xl mb-4 text-dark">{step.title}</h3>
-                <p className="text-lg text-dark/70 leading-relaxed max-w-2xl">{step.body}</p>
+                <p className="text-lg text-dark/70 leading-relaxed">{step.body}</p>
               </div>
             </motion.div>
           ))}
@@ -162,9 +162,9 @@ function WhoThisIsFor() {
   const { ref, isInView } = useScrollReveal()
 
   const audiences = [
-    { icon: '📈', text: 'Product teams where features are shipping but adoption is not following' },
-    { icon: '👥', text: 'Leadership teams that disagree on what to build next' },
-    { icon: '✓', text: 'Founders who want to validate direction before committing engineering resources' },
+    { icon: '📈', text: 'Teams that have been shipping but are not seeing the impact they expected' },
+    { icon: '👥', text: 'Leadership groups where product decisions keep getting revisited' },
+    { icon: '✓', text: 'Founders about to invest in a build who want to be sure it is the right one' },
   ]
 
   return (
@@ -173,15 +173,13 @@ function WhoThisIsFor() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-4">
-            <motion.span variants={revealVariants} className="text-accent font-bold text-sm tracking-[0.3em] uppercase">
-              WHO THIS IS FOR
-            </motion.span>
-          </div>
-          <div className="lg:col-span-8 space-y-6">
+        <div className="max-w-4xl mx-auto">
+          <motion.span variants={revealVariants} className="text-accent font-bold text-sm tracking-[0.3em] uppercase mb-10 block text-center">
+            WHO THIS IS FOR
+          </motion.span>
+          <div className="space-y-6">
             {audiences.map((item, i) => (
               <motion.div
                 key={i}
@@ -210,10 +208,10 @@ function ProofStats() {
   const { ref, isInView } = useScrollReveal()
 
   const stats = [
-    { stat: '6 → 1', title: 'Legacy tools became one platform', body: '60% duplication eliminated. Global energy company.', logo: '/logos/bp-logo.png', logoAlt: 'BP' },
-    { stat: '1 → 7', title: 'Solo designer became a governed team', body: 'Pattern library, quality at scale. UK banking group, 2.5 years.', logo: '/logos/lloyds.png', logoAlt: 'Lloyds' },
-    { stat: '25%', title: 'More customers served themselves', body: '15% fewer calls. UK telecom.', logo: '/logos/three_uk.png', logoAlt: 'Three UK' },
-    { stat: '25%', title: 'Faster payment transactions', body: '30% of steps served no purpose. UK bank.', logo: '/logos/santander.png', logoAlt: 'Santander' },
+    { stat: '6 → 1', title: 'Legacy tools became one platform', body: '60% duplication eliminated. Global energy company.', logo: '/logos/bp-logo.png', logoAlt: 'BP', logoClass: 'h-12' },
+    { stat: '12WK', title: 'New market segment opened with purpose-built product', body: 'Concept to validated prototype. Global logistics company.', logo: '/logos/Maersk_logo.png', logoAlt: 'Maersk', logoClass: 'h-8' },
+    { stat: '25%', title: 'More customers served themselves', body: '15% fewer calls. UK telecom.', logo: '/logos/three_uk.png', logoAlt: 'Three UK', logoClass: 'h-14' },
+    { stat: '25%', title: 'Faster payment transactions', body: '30% of steps served no purpose. UK bank.', logo: '/logos/santander.png', logoAlt: 'Santander', logoClass: 'h-8' },
   ]
 
   return (
@@ -222,7 +220,7 @@ function ProofStats() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div className="max-w-2xl">
@@ -251,12 +249,12 @@ function ProofStats() {
               variants={revealVariants}
               className="p-10 bg-white rounded-xl hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
             >
-              <div className="flex items-start justify-between mb-4">
-                <div className="font-display text-5xl lg:text-6xl text-accent">{item.stat}</div>
-                <img src={item.logo} alt={item.logoAlt} className="h-8 w-auto opacity-40 object-contain" />
+              <div className="flex items-center justify-between mb-6">
+                <img src={item.logo} alt={item.logoAlt} className={`${item.logoClass || 'h-8'} w-auto opacity-90 object-contain`} />
+                <span className="font-display text-3xl text-accent">{item.stat}</span>
               </div>
-              <div className="font-display text-lg mb-4 uppercase tracking-tight text-dark">{item.title}</div>
-              <div className="text-slate text-sm">{item.body}</div>
+              <div className="font-body font-bold text-lg mb-2 text-dark">{item.title}</div>
+              <div className="text-slate text-sm leading-relaxed">{item.body}</div>
             </motion.div>
           ))}
         </div>
@@ -275,7 +273,7 @@ function HowItStarts() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-4xl mx-auto px-5 md:px-8"
+        className="max-w-4xl mx-auto px-5 md:px-[30px] lg:px-20"
       >
         <motion.span variants={revealVariants} className="text-accent font-bold text-sm tracking-[0.3em] uppercase mb-10 block">
           HOW IT STARTS
@@ -302,7 +300,7 @@ function Credentials() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-8"
+        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
       >
         <motion.div variants={revealVariants} className="flex flex-col lg:flex-row gap-16 items-center mb-16">
           <div className="w-48 h-48 rounded-full overflow-hidden flex-shrink-0 grayscale">
@@ -361,7 +359,7 @@ function FinalCTA() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
         variants={staggerContainer}
-        className="max-w-5xl mx-auto px-5 md:px-8 relative z-10 text-center"
+        className="max-w-5xl mx-auto px-5 md:px-[30px] lg:px-20 relative z-10 text-center"
       >
         <motion.h2
           variants={revealVariants}
