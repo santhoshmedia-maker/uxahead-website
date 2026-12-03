@@ -8,6 +8,7 @@ import ScrollToTop from './hooks/ScrollToTop'
 
 const Homepage = lazy(() => import('./pages/Homepage'))
 const HowWeWork = lazy(() => import('./pages/HowWeWork'))
+const AIReadiness = lazy(() => import('./pages/AIReadiness'))
 const CaseStudies = lazy(() => import('./pages/CaseStudies'))
 const ForStartups = lazy(() => import('./pages/ForStartups'))
 const NotFound = lazy(() => import('./pages/NotFound'))
@@ -38,6 +39,7 @@ function App() {
             <Routes location={location}>
               <Route path="/" element={<Homepage />} />
               <Route path="/how-we-work" element={<HowWeWork />} />
+              <Route path="/ai-readiness" element={<AIReadiness />} />
               <Route path="/case-studies" element={<CaseStudies />} />
               <Route path="/startups" element={<ForStartups />} />
               <Route path="/services" element={<Navigate to="/how-we-work" replace />} />

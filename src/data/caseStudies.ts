@@ -109,7 +109,7 @@ export const enterpriseCaseStudies: CaseStudy[] = [
     stat: '15%',
     statLabel: 'fewer steps across 5 journeys',
     narrative: 'Embedded as sole UX consultant. Payment journeys built incrementally over years. Every step mapped and categorised: serving the user, serving the system, or serving no one. 30% served no one. Those steps removed. System-serving steps repositioned outside user task flow. Five journeys redesigned. Interactive Axure prototypes tested with corporate banking users.',
-    keyOutcome: '25% faster transactions, 15% fewer steps',
+    keyOutcome: '20% faster transactions, 15% fewer steps',
     where: 'UK',
     platform: 'Commercial banking (Santander Connect)',
     logo: '/logos/santander.png',

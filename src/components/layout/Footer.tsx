@@ -17,7 +17,7 @@ export default function Footer() {
                 </span>
               </Link>
               <p className="font-body text-sm text-slate leading-relaxed max-w-xs">
-                Editorial Precision in Digital Design. A senior-led consultancy for teams who value clarity, speed, and architectural integrity in their product experiences.
+                Senior-led product design and AI readiness for product companies.
               </p>
             </div>
 
@@ -28,6 +28,7 @@ export default function Footer() {
               </h4>
               <ul className="space-y-3">
                 <li><Link to="/how-we-work" className="font-body text-sm text-slate hover:text-white transition-colors">How We Work</Link></li>
+                <li><Link to="/ai-readiness" className="font-body text-sm text-slate hover:text-white transition-colors">AI Readiness</Link></li>
                 <li><Link to="/case-studies" className="font-body text-sm text-slate hover:text-white transition-colors">Case Studies</Link></li>
                 <li><Link to="/startups" className="font-body text-sm text-slate hover:text-white transition-colors">For Startups</Link></li>
                 <li><a href="https://linkedin.com/in/santhoshrb" target="_blank" rel="noopener noreferrer" className="font-body text-sm text-slate hover:text-white transition-colors">LinkedIn</a></li>
@@ -51,7 +52,7 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <span className="font-body text-sm text-slate">Taunton, United Kingdom</span>
+                  <span className="font-body text-sm text-slate">Wokingham, United Kingdom</span>
                 </li>
               </ul>
             </div>
@@ -60,7 +61,7 @@ export default function Footer() {
           {/* Bottom bar */}
           <div className="border-t border-white/10 pt-8">
             <p className="font-body text-xs text-slate text-center">
-              &copy; 2026 UX Ahead. Editorial Precision in Digital Design.
+              &copy; 2026 UX Ahead. Senior-led product design and AI readiness for product companies.
             </p>
           </div>
         </div>

@@ -3,6 +3,9 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useScrollReveal, revealVariants, staggerContainer } from '../hooks/useScrollReveal'
 import Button from '../components/ui/Button'
+import StatTile from '../components/sections/StatTile'
+import FounderBlock from '../components/sections/FounderBlock'
+import Testimonials from '../components/sections/Testimonials'
 
 const CALENDLY_URL = 'https://calendly.com/rbsanthosh/30min'
 
@@ -57,6 +60,24 @@ function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+/* ─── AI Readiness strip ─── */
+function AIReadinessStrip() {
+  return (
+    <Link
+      to="/ai-readiness"
+      className="block w-full bg-pearl border-b border-cloud group"
+    >
+      <div className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20 py-4 md:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-2 text-center font-body text-base">
+        <span className="font-bold text-accent">New: AI Readiness Audit.</span>
+        <span className="text-shadow group-hover:text-dark transition-colors">
+          Find where AI will genuinely improve your product, in four weeks.
+        </span>
+        <span aria-hidden="true" className="hidden sm:inline text-accent font-bold group-hover:translate-x-1 transition-transform duration-300">→</span>
+      </div>
+    </Link>
   )
 }
 
@@ -182,7 +203,7 @@ function OutcomesSection() {
       num: '02',
       title: 'Your product improves.',
       subtitle: 'Users complete tasks faster, with fewer errors and less friction.',
-      body: 'The changes are based on evidence: where users drop off, where they call support, where they abandon. Not guesswork. Not opinion. Patterns from 15 years of enterprise products, applied to your specific context.',
+      body: 'The changes are based on evidence: where users drop off, where they call support, where they abandon. Not guesswork. Not opinion. Patterns from 20+ years of enterprise products, applied to your specific context.',
       link: { text: 'How we get your product there →', href: '/how-we-work' },
     },
     {
@@ -312,14 +333,7 @@ function ProofGrid() {
         {/* 3x2 grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-cloud">
           {statsRow.map((item) => (
-            <motion.div key={item.stat} variants={revealVariants} className="bg-white p-8 md:p-10">
-              <div className="flex items-center justify-between mb-6">
-                <img src={item.logo} alt={item.logoAlt} className={`${item.logoClass || 'h-8'} w-auto opacity-90 object-contain`} />
-                <span className="font-display text-3xl text-accent">{item.stat}</span>
-              </div>
-              <h4 className="font-body font-bold text-lg text-dark mb-2">{item.title}</h4>
-              <p className="font-body text-sm text-shadow leading-relaxed">{item.body}</p>
-            </motion.div>
+            <StatTile key={item.stat} {...item} />
           ))}
           {textRow.map((item) => (
             <motion.div key={item.title} variants={revealVariants} className="bg-white p-8 md:p-10">
@@ -330,58 +344,6 @@ function ProofGrid() {
               <p className="font-body text-sm text-shadow leading-relaxed">{item.body}</p>
             </motion.div>
           ))}
-        </div>
-      </motion.div>
-    </section>
-  )
-}
-
-/* ─── Credentials ─── */
-function CredentialsSection() {
-  const { ref, isInView } = useScrollReveal()
-
-  return (
-    <section ref={ref} className="bg-pearl/50 py-24 md:py-32">
-      <motion.div
-        initial="hidden"
-        animate={isInView ? 'visible' : 'hidden'}
-        variants={staggerContainer}
-        className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Founder photo */}
-          <motion.div variants={revealVariants} className="lg:col-span-4">
-            <div className="aspect-square max-w-[320px] mx-auto rounded-2xl overflow-hidden shadow-2xl">
-              <img
-                src="/srb-profile.png"
-                alt="Santhosh RB — Founder, UX Ahead"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </motion.div>
-
-          {/* Bio */}
-          <div className="lg:col-span-8">
-            <motion.h2 variants={revealVariants} className="font-display text-display-2 text-dark mb-2">
-              Santhosh RB
-            </motion.h2>
-            <motion.p variants={revealVariants} className="font-body text-2xl font-bold text-accent mb-8">
-              Founder, UX Ahead
-            </motion.p>
-            <motion.p variants={revealVariants} className="font-body text-xl text-shadow leading-relaxed mb-10 max-w-2xl">
-              15+ years embedded in enterprise product teams at BP, Maersk, Lloyds, Santander, Three, and Aviva. MSc HCI (UCL). Certified Workshopper Master (AJ&Smart). Every engagement led personally. You work with the person who has done this before, not a junior team.
-            </motion.p>
-            <motion.div variants={revealVariants} className="flex flex-wrap gap-4">
-              {['MSc HCI (UCL)', 'Workshopper Master', 'Usability Analyst'].map((cred) => (
-                <span
-                  key={cred}
-                  className="px-5 py-3 bg-white rounded-xl border border-cloud font-body font-bold text-sm text-dark uppercase tracking-wider"
-                >
-                  {cred}
-                </span>
-              ))}
-            </motion.div>
-          </div>
         </div>
       </motion.div>
     </section>
@@ -467,18 +429,18 @@ export default function Homepage() {
     <>
       <Helmet>
         <title>UX Ahead | Senior Product Design Consultancy for Scale-ups and Startups</title>
-        <meta name="description" content="Senior product design leadership for scale-ups and funded startups. 15+ years across BP, Maersk, Lloyds, Santander. Workshops, diagnostic sprints, and fractional design leadership. Based in the UK." />
+        <meta name="description" content="Senior product design leadership for scale-ups and funded startups. 20+ years across BP, Maersk, Lloyds, Santander. Workshops, diagnostic sprints, and fractional design leadership. Based in the UK." />
         <link rel="canonical" href="https://www.uxahead.com/" />
         <meta property="og:url" content="https://www.uxahead.com/" />
         <meta property="og:title" content="UX Ahead | Senior Product Design Consultancy for Scale-ups and Startups" />
-        <meta property="og:description" content="Senior product design leadership for scale-ups and funded startups. 15+ years across BP, Maersk, Lloyds, Santander." />
+        <meta property="og:description" content="Senior product design leadership for scale-ups and funded startups. 20+ years across BP, Maersk, Lloyds, Santander." />
         <meta name="twitter:title" content="UX Ahead | Senior Product Design Consultancy for Scale-ups and Startups" />
         <meta name="twitter:description" content="Senior product design leadership for scale-ups and funded startups." />
         <script type="application/ld+json">{`{
           "@context":"https://schema.org","@type":"ProfessionalService","name":"UX Ahead",
           "description":"Senior product design consultancy for scale-ups and funded startups",
           "url":"https://www.uxahead.com","telephone":"+447411696111","email":"santhosh@uxahead.com",
-          "address":{"@type":"PostalAddress","addressLocality":"Taunton","addressCountry":"GB"},
+          "address":{"@type":"PostalAddress","addressLocality":"Wokingham","addressCountry":"GB"},
           "founder":{"@type":"Person","name":"Santhosh RB","jobTitle":"Founder and Design Consultant",
           "alumniOf":{"@type":"CollegeOrUniversity","name":"University College London"}},
           "areaServed":["GB","AE","SA","IN"],
@@ -487,12 +449,14 @@ export default function Homepage() {
         }`}</script>
       </Helmet>
       <Hero />
+      <AIReadinessStrip />
       <TrustBar />
       <PainSection />
       <OutcomesSection />
       <ProofGrid />
-      <CredentialsSection />
+      <FounderBlock bio="20+ years embedded in enterprise product teams at BP, Maersk, Lloyds, Santander, Three, and Aviva. MSc HCI (UCL). Certified Workshopper Master (AJ&Smart). Every engagement led personally. You work with the person who has done this before, not a junior team." />
       <PathRouting />
+      <Testimonials heading="What clients say." tone="pearl" />
       <FinalCTA />
     </>
   )

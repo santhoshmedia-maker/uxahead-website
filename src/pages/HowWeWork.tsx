@@ -66,12 +66,12 @@ function WhatWeDo() {
           </motion.h2>
           <motion.div variants={revealVariants} className="space-y-8 text-xl text-shadow font-light leading-relaxed">
             <p>
-              We run structured sessions with your people to surface the real issues, layer 15 years of enterprise pattern recognition on top, then set the direction so the right thing gets built. No slide deck that gets filed.{' '}
+              We run structured sessions with your people to surface the real issues, layer 20+ years of enterprise pattern recognition on top, then set the direction so the right thing gets built. No slide deck that gets filed.{' '}
               <span className="font-bold text-dark">Whether your team builds it, your agency builds it, or we bring in our studio partners, the direction is clear and the rationale is documented.</span>
             </p>
             <div className="p-8 bg-pearl/50 rounded-xl border-l-4 border-accent">
               <p className="text-lg">
-                15+ years of senior design leadership across enterprise products at{' '}
+                20+ years of senior design leadership across enterprise products at{' '}
                 <span className="text-accent font-semibold">BP, Maersk, Lloyds, Santander, Three, and Aviva.</span>{' '}
                 MSc Human-Computer Interaction (UCL). <span className="font-bold">Certified Workshopper Master (AJ&Smart).</span>
               </p>
@@ -211,7 +211,7 @@ function ProofStats() {
     { stat: '6 → 1', title: 'Legacy tools became one platform', body: '60% duplication eliminated. Global energy company.', logo: '/logos/bp-logo.png', logoAlt: 'BP', logoClass: 'h-12' },
     { stat: '12WK', title: 'New market segment opened with purpose-built product', body: 'Concept to validated prototype. Global logistics company.', logo: '/logos/Maersk_logo.png', logoAlt: 'Maersk', logoClass: 'h-8' },
     { stat: '25%', title: 'More customers served themselves', body: '15% fewer calls. UK telecom.', logo: '/logos/three_uk.png', logoAlt: 'Three UK', logoClass: 'h-14' },
-    { stat: '25%', title: 'Faster payment transactions', body: '30% of steps served no purpose. UK bank.', logo: '/logos/santander.png', logoAlt: 'Santander', logoClass: 'h-8' },
+    { stat: '20%', title: 'Faster payment transactions', body: '30% of steps served no purpose. UK bank.', logo: '/logos/santander.png', logoAlt: 'Santander', logoClass: 'h-8' },
   ]
 
   return (
@@ -313,7 +313,7 @@ function Credentials() {
           <div>
             <h3 className="font-display text-4xl mb-4 text-dark">Santhosh RB</h3>
             <p className="text-xl text-shadow max-w-2xl mb-6">
-              Every engagement led personally by someone who has done this before. 15+ years across enterprise products at BP, Maersk, Lloyds, Santander, and Aviva.
+              Every engagement led personally by someone who has done this before. 20+ years across enterprise products at BP, Maersk, Lloyds, Santander, and Aviva.
             </p>
             <div className="flex flex-wrap gap-3">
               {['Certified Workshopper Master', 'MSc HCI (UCL)', 'Usability Analyst'].map((cred) => (

@@ -300,7 +300,7 @@ function WhyFounders() {
     'The people who diagnosed the problem set the direction for the fix. Nothing gets lost in translation.',
     'A designer who understands engineering constraints. We design what can actually be built.',
     'When you need a team to build it, our studio partnership delivers at startup-friendly rates. When you have a team, we make sure they build the right thing.',
-    '15 years of enterprise pattern recognition applied to startup products.',
+    '20+ years of enterprise pattern recognition applied to startup products.',
     'Clear outcomes, predictable pricing, no surprises.',
   ]
   return (
@@ -323,6 +323,28 @@ function WhyFounders() {
             ))}
           </div>
         </div>
+      </motion.div>
+    </section>
+  )
+}
+
+/* ─── AI Readiness pointer (Pearl) ─── */
+function AIReadinessBlock() {
+  const { ref, isInView } = useScrollReveal()
+  return (
+    <section ref={ref} className="py-24 md:py-32 bg-pearl">
+      <motion.div initial="hidden" animate={isInView ? 'visible' : 'hidden'} variants={staggerContainer} className="max-w-content mx-auto px-5 md:px-[30px] lg:px-20">
+        <motion.div variants={revealVariants} className="max-w-3xl mx-auto bg-white rounded-[20px] p-8 md:p-12 border-l-4 border-accent">
+          <h2 className="font-display text-display-2 text-dark leading-[0.95] mb-6">
+            Deciding where AI belongs before you build?
+          </h2>
+          <p className="font-body text-xl text-shadow leading-relaxed mb-8">
+            The two-week Lite audit gives you a clear AI product direction first.
+          </p>
+          <Link to="/ai-readiness" className="font-body font-bold text-accent hover:underline inline-flex items-center gap-2">
+            See the AI Readiness Audit →
+          </Link>
+        </motion.div>
       </motion.div>
     </section>
   )
@@ -370,6 +392,7 @@ export default function ForStartups() {
       <WhatGetsBuilt />
       <ProofSection />
       <WhyFounders />
+      <AIReadinessBlock />
       <FinalCTA />
     </>
   )

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 const navLinks = [
   { label: 'How We Work', path: '/how-we-work' },
+  { label: 'AI Readiness', path: '/ai-readiness' },
   { label: 'Case Studies', path: '/case-studies' },
   { label: 'For Startups', path: '/startups' },
 ]
@@ -18,6 +19,7 @@ export default function Navbar() {
   const isDarkHero =
     location.pathname === '/' ||
     location.pathname === '/how-we-work' ||
+    location.pathname === '/ai-readiness' ||
     location.pathname === '/case-studies' ||
     location.pathname === '/startups'
 
